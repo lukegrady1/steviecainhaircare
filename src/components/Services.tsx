@@ -7,11 +7,12 @@ import { formatDuration, formatPrice, serviceGroups, type Service, type ServiceG
 /*
   `compact` (home page) shows the first few services in each group with a
   link to the full menu. The Services page renders every service; Hair has
-  13, Waxing 5, Color 2, so Hair takes two columns with its list split in
-  two and Waxing and Color stack in the third.
+  13, Waxing 5, Color 2, Spa 2, so Hair takes two columns with its list
+  split in two and Spa beneath it; Waxing and Color stack in the third. The
+  home page uses three columns, with Color and Spa sharing the last.
 */
 export function Services({ compact = false }: { compact?: boolean }) {
-  const [hair, waxing, color] = serviceGroups;
+  const [hair, waxing, color, spa] = serviceGroups;
   return (
     <section className="py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -35,17 +36,26 @@ export function Services({ compact = false }: { compact?: boolean }) {
 
         {compact ? (
           <div className="mt-10 grid gap-6 lg:grid-cols-3 lg:items-start">
-            {serviceGroups.map((g, i) => (
-              <Reveal key={g.id} delay={i * 80}>
-                <GroupCard group={g} services={g.services.slice(0, 5)} more />
-              </Reveal>
+            {[[hair], [waxing], [color, spa]].map((col, i) => (
+              <div key={col[0].id} className="grid gap-6">
+                {col.map((g, j) => (
+                  <Reveal key={g.id} delay={(i + j) * 80}>
+                    <GroupCard group={g} services={g.services.slice(0, 5)} more />
+                  </Reveal>
+                ))}
+              </div>
             ))}
           </div>
         ) : (
           <div className="grid gap-6 lg:grid-cols-3 lg:items-start">
-            <Reveal className="lg:col-span-2">
-              <GroupCard group={hair} services={hair.services} columns />
-            </Reveal>
+            <div className="grid gap-6 lg:col-span-2">
+              <Reveal>
+                <GroupCard group={hair} services={hair.services} columns />
+              </Reveal>
+              <Reveal delay={80}>
+                <GroupCard group={spa} services={spa.services} columns />
+              </Reveal>
+            </div>
             <div className="grid gap-6">
               <Reveal delay={80}>
                 <GroupCard group={waxing} services={waxing.services} />
@@ -98,10 +108,12 @@ function GroupCard({
               {s.description && !more && (
                 <p className="mt-0.5 text-sm leading-snug text-muted">{s.description}</p>
               )}
-              <p className="mt-1 inline-flex items-center gap-1 text-xs text-muted">
-                <Clock size={13} aria-hidden="true" />
-                {formatDuration(s.minutes)}
-              </p>
+              {s.minutes && (
+                <p className="mt-1 inline-flex items-center gap-1 text-xs text-muted">
+                  <Clock size={13} aria-hidden="true" />
+                  {formatDuration(s.minutes)}
+                </p>
+              )}
             </div>
             <BookButton slug={s.slug} className="btn btn-dark btn-sm shrink-0" ariaLabel={`Book ${s.name}`}>
               Book

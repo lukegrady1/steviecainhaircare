@@ -165,7 +165,8 @@ export const visit = {
    2026-10-05 revisions to waxing, beard trim, and color. `minutes` drive both
    the GHL calendar setup and the "45 min" chip on each card.
    `from: true` renders "from $45" rather than "$45"; `per: "hour"` renders
-   "$75/hr".
+   "$75/hr". `minutes` is left out where Vagaro does not publish a duration
+   (the spa treatments); the card then shows no time chip.
    ------------------------------------------------------------------------ */
 
 export type Service = {
@@ -175,12 +176,12 @@ export type Service = {
   from?: boolean;
   /* Hourly services: the price is a rate, not a flat fee. */
   per?: "hour";
-  minutes: number;
+  minutes?: number;
   description?: string;
 };
 
 export type ServiceGroup = {
-  id: "hair" | "color" | "waxing";
+  id: "hair" | "color" | "waxing" | "spa";
   title: string;
   blurb: string;
   services: Service[];
@@ -227,6 +228,19 @@ export const serviceGroups: ServiceGroup[] = [
     services: [
       { slug: "color-consultation", name: "Color Consultation", price: 0, minutes: 15, description: "Required before any color appointment. We’ll plan the look and the time it needs." },
       { slug: "color-application", name: "Hair Color Application", price: 75, per: "hour", minutes: 120, description: "Root touch-ups, balayage, and more. Billed by the hour; your consultation sets the time." },
+    ],
+  },
+  {
+    /*
+      Stand-alone services since 2026-12-07 (previously add-ons only). Names
+      and prices from Stevie's Vagaro "Spa Treatment" menu.
+    */
+    id: "spa",
+    title: "Spa Treatments",
+    blurb: "Add a little pampering to any visit, or book one on its own.",
+    services: [
+      { slug: "the-royale", name: "The Royale", price: 20, description: "Paraffin hand dip, scalp and facial massage, hot towel aromatherapy, and an arm massage from elbow to fingertips." },
+      { slug: "paraffin-hand-dip", name: "Paraffin Wax Hand Dip", price: 10, description: "Warm paraffin wrap that deeply moisturizes and softens the hands." },
     ],
   },
 ];

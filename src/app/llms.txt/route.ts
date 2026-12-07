@@ -50,7 +50,7 @@ export function GET() {
       "",
       ...g.services.map(
         (s) =>
-          `- ${s.name}: ${formatPrice(s)}, ${formatDuration(s.minutes)}${s.description ? `. ${s.description}` : ""}`,
+          `- ${s.name}: ${formatPrice(s)}${s.minutes ? `, ${formatDuration(s.minutes)}` : ""}${s.description ? `. ${s.description}` : ""}`,
       ),
       "",
     ]),
